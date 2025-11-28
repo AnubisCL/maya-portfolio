@@ -7,7 +7,8 @@ const routes = [
     name: 'home',
     component: HomeView,
     meta: {
-      title: 'Maya 动画作品集'
+      title: 'Maya 动画作品集',
+      transition: 'fade-slide'
     }
   }
 ]

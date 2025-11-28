@@ -11,7 +11,7 @@ export const personalInfo = {
     { type: 'wechat', label: '微信', value: '17634621116', icon: '💬' },
   ],
   socialLinks: [
-    { platform: 'Bilibili', url: 'https://space.bilibili.com/xxxxx', icon: '📺' },
+    { platform: 'Bilibili', url: 'https://space.bilibili.com/177987561', icon: '📺' },
     { platform: 'ArtStation', url: 'https://artstation.com/yourname', icon: '🎨' }
   ]
 }

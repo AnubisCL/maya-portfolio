@@ -8,54 +8,406 @@
   }
   
   body {
-    @apply m-0 p-0 bg-gradient-to-br from-dark-50 via-purple-900/20 to-pink-900/30 text-dark-900 overflow-x-hidden;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    @apply m-0 p-0 bg-gradient-to-br from-pink-50 via-blue-50 to-pink-100 text-light-900 overflow-x-hidden;
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-attachment: fixed;
+    background-size: 200% 200%;
+    animation: gradientMove 15s ease infinite;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="%23ff3399" opacity="0.8"/></svg>'), auto;
   }
 
   ::-webkit-scrollbar {
-    @apply w-2;
+    @apply w-4 h-4;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-dark-100;
+    @apply bg-pink-100 rounded-full;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary-600 rounded-full;
+    @apply bg-gradient-to-b from-pink-400 to-blue-400 rounded-full transition-all duration-300 border-2 border-pink-100;
+    box-shadow: 0 0 10px rgba(255, 145, 180, 0.3);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary-500;
+    @apply bg-gradient-to-b from-pink-500 to-blue-500 scale-110 border-pink-200;
+    box-shadow: 0 0 15px rgba(255, 145, 180, 0.5);
+  }
+  
+  /* 圆角基础设置 */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold transition-all duration-300;
+  }
+  
+  h1:hover, h2:hover, h3:hover {
+    @apply text-pink-500;
+  }
+  
+  img {
+    @apply rounded-xl transition-all duration-300 hover:shadow-xl;
+  }
+  
+  a {
+    @apply text-pink-500 transition-all duration-300 hover:text-pink-400 relative inline-block;
+  }
+  
+  a::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-1 bg-gradient-to-r from-pink-500 to-blue-500 transition-all duration-300;
+  }
+  
+  a:hover::after {
+    @apply w-full;
+  }
+  
+  /* 移动端响应式基础样式 */
+  @media (max-width: 640px) {
+    h1 {
+      @apply text-3xl;
+    }
+    h2 {
+      @apply text-2xl;
+    }
+    h3 {
+      @apply text-xl;
+    }
+    p {
+      @apply text-base;
+    }
+    
+    /* 优化移动端触摸体验 */
+    button, a {
+      @apply active:scale-95 transition-transform duration-150;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* 移动端光标 */
+    body {
+      cursor: auto;
+    }
   }
 }
 
 @layer components {
+  /* 三丽鸥风格渐变色文字 */
   .gradient-text {
-    @apply bg-gradient-to-r from-pink-400 via-purple-400 to-pink-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent;
+    text-shadow: 0 0 10px rgba(255, 51, 153, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  .gradient-text:hover {
+    text-shadow: 0 0 15px rgba(255, 51, 153, 0.4);
+  }
+  
+  .gradient-text-pink {
+    @apply bg-gradient-to-r from-pink-400 to-pink-600 bg-clip-text text-transparent;
+    text-shadow: 0 0 10px rgba(255, 145, 180, 0.2);
+  }
+  
+  .gradient-text-blue {
+    @apply bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent;
+    text-shadow: 0 0 10px rgba(145, 180, 255, 0.2);
   }
 
+  /* 玻璃拟态效果 - 更柔和 */
   .glass-effect {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10;
-    box-shadow: 0 8px 32px 0 rgba(236, 72, 153, 0.15);
+    @apply bg-white/70 backdrop-blur-xl border-2 border-pink-100 rounded-2xl;
+    box-shadow: 0 8px 25px 0 rgba(255, 51, 153, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .glass-effect:hover {
+    @apply bg-white/90 border-pink-200;
+    box-shadow: 0 15px 30px 0 rgba(255, 51, 153, 0.2);
+  }
+  
+  /* 可爱卡片样式 */
+  .sanrio-card {
+    @apply bg-white rounded-2xl p-6 shadow-lg border-2 border-pink-100 transition-all duration-300 hover:shadow-xl relative overflow-hidden;
+  }
+  
+  .sanrio-card::before {
+    content: '';
+    @apply absolute -top-10 -right-10 w-20 h-20 rounded-full bg-pink-100 opacity-50;
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  .sanrio-card::after {
+    content: '';
+    @apply absolute -bottom-10 -left-10 w-16 h-16 rounded-full bg-blue-100 opacity-50;
+    animation: float 3s ease-in-out infinite reverse;
+  }
+  
+  .sanrio-card:hover {
+    @apply shadow-2xl scale-105 translate-y-[-8px];
+    box-shadow: 0 20px 40px rgba(255, 145, 180, 0.2);
   }
 
+  /* 卡片悬停效果 - 更活泼 */
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-2xl hover:scale-105;
+    @apply transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:translate-y-[-5px];
   }
 
+  /* 主按钮 - 更圆润可爱 */
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-lg
-      font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105
-      active:scale-95;
+    @apply px-6 py-3 bg-gradient-to-r from-pink-500 to-pink-600 text-white rounded-full
+      font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 hover:brightness-105
+      active:scale-95 transform hover:-translate-y-1 relative overflow-hidden;
+    box-shadow: 0 4px 14px 0 rgba(255, 51, 153, 0.39);
+    z-index: 1;
+  }
+  
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-pink-600 to-pink-500 opacity-0 transition-opacity duration-300 rounded-full;
+    z-index: -1;
+  }
+  
+  .btn-primary:hover::before {
+    @apply opacity-100;
   }
 
+  /* 次按钮 - 使用明亮颜色 */
   .btn-secondary {
-    @apply px-6 py-3 bg-dark-200 text-dark-800 rounded-lg font-semibold
-      transition-all duration-300 hover:bg-dark-300 hover:shadow-lg
-      active:scale-95;
+    @apply px-6 py-3 bg-blue-100 text-blue-600 rounded-full font-semibold
+      transition-all duration-300 hover:bg-blue-200 hover:shadow-lg hover:scale-105
+      active:scale-95 transform hover:-translate-y-1 relative overflow-hidden;
+    box-shadow: 0 4px 14px 0 rgba(77, 153, 255, 0.2);
+  }
+  
+  /* 黄色按钮 */
+  .btn-yellow {
+    @apply px-6 py-3 bg-gradient-to-r from-yellow-400 to-yellow-500 text-white rounded-full font-semibold
+      transition-all duration-300 hover:shadow-lg hover:scale-105
+      active:scale-95 transform hover:-translate-y-1;
+    box-shadow: 0 4px 14px 0 rgba(251, 191, 36, 0.3);
+  }
+  
+  /* 圆形元素 */
+  .rounded-full-xl {
+    @apply rounded-full border-4 border-pink-200 p-4 bg-gradient-to-br from-pink-50 to-blue-50 transition-all duration-300;
+    box-shadow: 0 0 20px rgba(255, 145, 180, 0.3);
+  }
+  
+  .rounded-full-xl:hover {
+    @apply border-pink-300;
+    box-shadow: 0 0 30px rgba(255, 145, 180, 0.5);
+    transform: scale(1.05);
+  }
+  
+  /* 装饰性元素 */
+  .decorative-dot {
+    @apply w-3 h-3 rounded-full bg-pink-500 animate-pulse;
+  }
+  
+  .decorative-dot-blue {
+    @apply w-3 h-3 rounded-full bg-blue-500 animate-pulse delay-150;
+  }
+  
+  .decorative-dot-yellow {
+    @apply w-3 h-3 rounded-full bg-yellow-500 animate-pulse delay-300;
+  }
+  
+  /* 装饰性星星 */
+  .decorative-star {
+    @apply absolute text-yellow-400 opacity-70;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  
+  /* 装饰性飘带 */
+  .decorative-ribbon {
+    @apply absolute bg-gradient-to-r from-pink-500 to-pink-600 text-white px-4 py-2 rounded-r-full font-bold -rotate-6;
+    box-shadow: 0 4px 12px rgba(255, 51, 153, 0.3);
+    z-index: 10;
+    animation: float 5s ease-in-out infinite;
+  }
+  
+  /* 移动端专用响应式样式 */
+  @media (max-width: 640px) {
+    /* 移动端卡片样式优化 */
+    .sanrio-card {
+      @apply p-4 mx-4 shadow-md;
+    }
+    
+    .sanrio-card:hover {
+        @apply scale-105 translate-y-[-4px];
+      }
+    
+    /* 移动端按钮样式 */
+    .btn-primary, .btn-secondary, .btn-yellow {
+      @apply px-4 py-2.5 text-sm;
+    }
+    
+    /* 移动端内容边距 */
+    .mobile-padding {
+      @apply px-4;
+    }
+    
+    /* 移动端间距优化 */
+    .mobile-space-y-4 > * + * {
+      @apply mt-4;
+    }
+    
+    /* 移动端图片优化 */
+    .mobile-image {
+      @apply w-full h-auto rounded-lg;
+    }
+    
+    /* 移动端模态框优化 */
+    .mobile-modal {
+      @apply w-full max-w-sm;
+    }
+  }
+  
+  /* 平板端响应式样式 */
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .sanrio-card {
+      @apply mx-2;
+    }
+    
+    .btn-primary, .btn-secondary, .btn-yellow {
+      @apply px-5 py-2.5;
+    }
+  }
+  
+  /* 可爱边框 */
+  .cute-border {
+    @apply border-2 border-dashed border-pink-300 rounded-2xl p-4 transition-all duration-300 hover:border-pink-400;
+  }
+  
+  /* 悬停光晕效果 */
+  .glow-effect {
+    @apply transition-all duration-300;
+  }
+  
+  .glow-effect:hover {
+    filter: drop-shadow(0 0 10px rgba(255, 51, 153, 0.5));
+  }
+  
+  /* 页面过渡动画 */
+  .page-enter-active,
+  .page-leave-active {
+    @apply transition-opacity duration-500 transition-transform duration-500 ease-in-out;
+  }
+  
+  .page-enter-from,
+  .page-leave-to {
+    @apply opacity-0 translate-y-5;
+  }
+  
+  /* 加载动画 */
+  .loading {
+    @apply animate-spin;
+  }
+  
+  /* 弹跳动画 */
+  .bounce {
+    animation: bounce 1s ease-in-out infinite;
+  }
+  
+  /* 摇晃动画 */
+  .wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+  
+  /* 浮动动画 */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+/* 动画关键帧 */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(5deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 移动端动画优化 */
+@media (max-width: 640px) {
+  /* 减小动画强度，提高性能 */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+      transform: translateY(-5px) rotate(-2deg);
+    }
+  }
+  
+  /* 优化动画性能 */
+  .animate-float-mobile {
+    animation-duration: 6s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  
+  /* 禁用部分非必要动画，提高移动端性能 */
+  .disable-animation-mobile {
+    animation: none !important;
+  }
+  
+  /* 触摸反馈优化 */
+  .touch-feedback {
+    @apply active:opacity-80 active:transform active:scale-[0.98] transition-all duration-100;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
   }
 }
