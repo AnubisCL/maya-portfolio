@@ -24,7 +24,7 @@ export const portfolioItems = [
     category: '角色动画',
     tags: ['Walk Cycle', '角色动作', 'Maya'],
     description: '一个完整的角色行走循环动画，展示了自然的步态和重心转移。',
-    videoUrl: '/0_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     thumbnail: '/avatar.png',
     details: '使用 Maya 制作的角色行走动画，注重细节和自然流畅的动作。'
   },
@@ -35,7 +35,7 @@ export const portfolioItems = [
     category: '动作设计',
     tags: ['Action', '打斗', '特效'],
     description: '动态的打斗场景，包含拳击、躲避和反击动作。',
-    videoUrl: '/1_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
     thumbnail: '/avatar.png',
     details: '精心设计的打斗动作序列，展现力量感和节奏感。'
   },
@@ -46,7 +46,7 @@ export const portfolioItems = [
     category: '面部动画',
     tags: ['Facial', '表情', 'Rigging'],
     description: '角色面部表情的细腻演绎，从微笑到惊讶的过渡。',
-    videoUrl: '/2_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     thumbnail: '/avatar.png',
     details: '通过面部绑定系统实现的逼真表情动画。'
   },
@@ -57,7 +57,7 @@ export const portfolioItems = [
     category: '运动动画',
     tags: ['Parkour', '跑酷', '特技'],
     description: '流畅的跑酷动作，包含跳跃、翻滚和攀爬。',
-    videoUrl: '/3_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     thumbnail: '/avatar.png',
     details: '展示角色在复杂环境中的灵活移动能力。'
   },
@@ -68,7 +68,7 @@ export const portfolioItems = [
     category: '娱乐动画',
     tags: ['Dance', '舞蹈', '节奏'],
     description: '配合音乐节奏的舞蹈动画，展现律动感。',
-    videoUrl: '/4_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     thumbnail: '/avatar.png',
     details: '结合动作捕捉和手工调整的舞蹈表演。'
   },
@@ -79,7 +79,7 @@ export const portfolioItems = [
     category: '生物动画',
     tags: ['Creature', '四足', '动物'],
     description: '四足生物的行走动画，展示不同的步态。',
-    videoUrl: '/5_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
     thumbnail: '/avatar.png',
     details: '研究真实动物运动规律后制作的生物动画。'
   },
@@ -90,7 +90,7 @@ export const portfolioItems = [
     category: '特效动画',
     tags: ['Magic', '特效', 'VFX'],
     description: '角色施放魔法的动作，配合粒子特效。',
-    videoUrl: '/6_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
     thumbnail: '/avatar.png',
     details: '动作与特效完美结合的魔法施放场景。'
   },
@@ -101,7 +101,7 @@ export const portfolioItems = [
     category: '动作设计',
     tags: ['Hit Reaction', '受击', '物理'],
     description: '角色受到不同方向攻击时的真实反应。',
-    videoUrl: '/0_114272.mp4.mp4',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
     thumbnail: '/avatar.png',
     details: '基于物理规律的受击反应动画系统。'
   }
